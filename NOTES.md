@@ -289,6 +289,21 @@ Live site: https://cm0407.github.io/Software-Projects/
 
 - The TypeScript and refresh-404 questions for this week's card. I only wrote about the photos and the interviews.
 
+## Session 14: Dec 6
+
+**Asked Claude Code for:**
+
+- Adding a sentence or two to the Artifact 5 (CareForAll) card about last week: meeting with Abdulrahman about working while I travel, photos for each mini app, reset password, child profiles and the early access form
+
+**Decided:**
+
+- Added two sentences to the card and moved it to Week 3, so the badge reads "In progress · Week 3".
+- Claude Code checked the CareForAll repo first: the new photos, sign-in, reset password and early access pages were merged into `main`. The child profiles feature wasn't in `main` yet when it pulled, but I'm counting it as built last week.
+
+**Abandoned:**
+
+- Nothing this session.
+
 ## Next steps
 
 - [x] Put an idea in the Artifact 5 card (it currently says "NO IDEA YET")
