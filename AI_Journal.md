@@ -230,6 +230,38 @@ The other change is that we set rules for how Claude works on this project:
 - It never commits or pushes without our OK.
 - Some code we type ourselves on purpose, like the router basename line, so we actually learn it instead of just watching AI write everything.
 
+---
+
+## Week 8 (Nov 23 – Nov 29)
+
+### What AI tools did you use this week?
+
+This week I used Claude Code to keep building CareForAll with Abdulrahman. It was a split week between planning and coding, since I'm traveling and we had to figure out how to keep the project moving from different places and time zones.
+
+### Describe a task where AI was helpful
+
+On Nov 28 I spent three hours on childcare features, and Claude Code helped me build them faster:
+
+- **Reset password:** a staff member who forgets their password can get an email link and set a new one instead of being locked out.
+- **Child profiles:** a way to register child profiles, which is the first real data the app holds.
+- **Early access form:** a short form where a childcare center can request early access.
+
+Earlier in the week, on Nov 24, Abdulrahman and I added real photos for each mini app, like childcare and senior care, so each page feels like it belongs to that kind of care instead of showing gray placeholder boxes. They're free Unsplash photos, and each photographer is credited on the page. When I added this to my portfolio card, Claude Code checked the CareForAll repo first to confirm the photos were merged and which pages they were on, instead of just taking my word for it.
+
+### Describe a time AI got it wrong or you had to correct it
+
+AI did not get anything obviously wrong this week, but there were decisions it couldn't make for me. Reset password sounds simple, but I had to think about what the user sees at each step, like when the email is sent or when the link has expired. With child profiles I had to slow down and decide what information we actually need, because we're storing details about kids and should only ask for what's necessary. AI can write the form, but it can't know what a childcare operator expects to see, so I checked each step myself.
+
+### How is your approach to using AI evolving?
+
+The biggest change this week was planning how to work as a team while I'm away. Abdulrahman and I agreed to split the work into small, clear tasks, write down what each of us is doing in our project log, and check in through messages instead of long calls. Small, clear tasks also work better with AI, since it's easier to check one feature at a time than a big change all at once.
+
+I'm also using AI for speed but keeping the judgment calls for myself. In Week 7 the rule was that AI lays out options and we decide. This week that meant letting it help write the code, but deciding myself what a feature should show and what data we should collect about children.
+
+### Notes
+
+Next up: reach out to childcare operators for interviews, which is still our next step, and get the child profiles feature merged into `main`.
+
 ## End-of-quarter write-up
 
 <!--

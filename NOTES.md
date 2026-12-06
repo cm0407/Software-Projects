@@ -304,6 +304,22 @@ Live site: https://cm0407.github.io/Software-Projects/
 
 - Nothing this session.
 
+## Session 15: Dec 6
+
+**Asked Claude Code for:**
+
+- Adding last week to `AI_Journal.md` from my learning log, written in my voice, then pushing it
+
+**Decided:**
+
+- Added Week 8 (Nov 23 – Nov 29) from my Nov 29 learning log and Sessions 13–14 of this log: the travel planning meeting, the mini app photos, reset password, child profiles and the early access form.
+- Claude Code drafted it in my voice because I asked it to, even though journal entries are normally written by me. It only used facts from my learning log and this log. I'll reread it and change anything that doesn't sound like me.
+- For "got it wrong," used my own phrase from Week 3 ("did not get anything obviously wrong") plus the decisions AI couldn't make for me, instead of making up a mistake.
+
+**Abandoned:**
+
+- Nothing this session.
+
 ## Next steps
 
 - [x] Put an idea in the Artifact 5 card (it currently says "NO IDEA YET")
