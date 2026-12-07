@@ -15,8 +15,8 @@ Plain HTML, CSS, and JavaScript. No framework, build step, or server. Hosted on 
 | `index.html` | Page layout and About section |
 | `cards.js` | The artifact cards, as data |
 | `script.js` | Turns the card data into HTML |
-| `waves.js` | Draws the moving sine waves in the header |
-| `style.css` | Styles: dark green theme, graph-paper background |
+| `euler.js` | Draws the header's slope field and steps Euler's method across it |
+| `style.css` | Styles: slate and amber theme, artifacts timeline |
 | `NOTES.md` | Build log: what I asked the AI for, what I decided, what I dropped |
 | `AI_Journal.md` | Weekly journal of how I used AI in TCSS 490 |
 

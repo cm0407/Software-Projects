@@ -320,10 +320,46 @@ Live site: https://cm0407.github.io/Software-Projects/
 
 - Nothing this session.
 
+## Session 16: Dec 6
+
+**Asked Claude Code for:**
+
+- Using a front-end design skill to improve the portfolio site's design
+
+**Decided:**
+
+- There was no `/front-end` command installed, so Claude Code pulled Anthropic's `frontend-design` skill from https://github.com/anthropics/skills and followed it.
+- The skill flagged the old look as generic: near-black with one acid-green accent, uppercase mono labels, `//` headings, arrows on links, and identical cards that lift on hover.
+- Of three directions (Euler step demo, engineering pad, refine the current look), I picked the Euler step demo. The header is now a slope field for y′ = sin t − y/2. Clicking it starts an Euler's-method path, the step size h can be 1, 0.5, 0.25 or 0.1, and a grey exact-solution curve plus an error readout show how the error depends on h. This ties the site to my numerical methods research.
+- New palette: slate ink with one amber accent. New fonts: IBM Plex Sans, with STIX Two for the math.
+- The cards became a timeline labeled y₁ to y₅, since the artifacts really are a sequence. The dot is filled when done and half filled when in progress.
+- `waves.js` was replaced by `euler.js`. `cards.js`, the About text and my reflections weren't touched.
+
+**Abandoned:**
+
+- The engineering-pad light theme and keeping the green look.
+- The terminal prompt (`~/portfolio $ whoami`) and blinking cursor, which didn't fit the new direction.
+
+## Session 17: Dec 6
+
+**Asked Claude Code for:**
+
+- A project rule that Claude explains everything in ASD-STE100 (Simplified Technical English), with diagrams when possible, as beautiful interactive HTML pages
+
+**Decided:**
+
+- Added the rule to "Working with Collins" in `CLAUDE.md`. Short answers stay in the terminal in STE. Longer explanations go in one HTML file per topic in `explainers/`, with an SVG or canvas diagram and controls like step-through buttons.
+- `explainers/` is in `.gitignore`, so the explainer pages stay on my machine and don't show up on the public site.
+- The pages reuse the site's colors and fonts from `style.css`.
+
+**Abandoned:**
+
+- Nothing this session.
+
 ## Next steps
 
 - [x] Put an idea in the Artifact 5 card (it currently says "NO IDEA YET")
 - [x] Set the Artifact 4 card's `status` to `"idea"` (it's empty, so it doesn't get the dashed border)
 - [ ] Confirm the live link is submitted on Canvas
-- [ ] Decide whether to keep Euler's method in the header or swap in another equation
+- [x] Decide whether to keep Euler's method in the header or swap in another equation
 - [ ] Write the Artifact 2 reflection in `cards.js` (it currently says [YOUR TURN]), then push and submit the site link on Canvas

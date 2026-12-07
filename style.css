@@ -1,17 +1,25 @@
+/* Palette: slate ink like a plotted chart, with one warm amber "pen" for Euler's steps */
 :root {
-  --bg-top: #03241a;
-  --bg-mid: #042016;
-  --bg-bottom: #010c07;
-  --text: #d8f3e4;
-  --muted: #8db8a3;
-  --accent: #4ade80;
-  --accent-2: #2dd4bf;
-  --card: rgba(6, 36, 24, 0.6);
-  --border: rgba(74, 222, 128, 0.2);
-  --grid-line: rgba(74, 222, 128, 0.05);
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", Consolas, monospace;
-  --font-math: "Cambria Math", Cambria, "Times New Roman", serif;
+  --ink: #131a2a;
+  --ink-raised: #1b2438;
+  --paper: #e3e6ec;
+  --muted: #8b95a8;
+  --field: #2c3850;
+  --amber: #f0a23b;
+
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-math: "STIX Two Text", "Cambria Math", Cambria, serif;
+
+  /* Type scale (16, 18, 21, 28, 56 px), after the classic scale in
+     Bringhurst's The Elements of Typographic Style */
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.3125rem;
+  --step-3: 1.75rem;
+  --step-5: clamp(2.5rem, 7vw, 3.5rem);
+
+  --measure: 68ch;
+  --page: 960px;
 }
 
 * {
@@ -20,253 +28,307 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
   font-family: var(--font-body);
-  color: var(--text);
+  font-size: var(--step-0);
   line-height: 1.6;
-  /* Layers stack top to bottom: graph-paper lines, a glow, then the gradient */
-  background:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-    radial-gradient(
-      ellipse 80% 50% at 50% 0%,
-      rgba(74, 222, 128, 0.16),
-      transparent 70%
-    ),
-    linear-gradient(160deg, var(--bg-top), var(--bg-mid) 50%, var(--bg-bottom));
-  background-size:
-    40px 40px,
-    40px 40px,
-    100% 100%,
-    100% 100%;
-  background-color: var(--bg-bottom);
-  background-attachment: fixed;
+  color: var(--paper);
+  background: var(--ink);
 }
 
 ::selection {
-  background: rgba(74, 222, 128, 0.3);
+  background: rgba(240, 162, 59, 0.35);
 }
 
-/* ---------- Header ---------- */
+.math {
+  font-family: var(--font-math);
+  font-style: italic;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Header: the slope field ---------- */
 
 .hero {
   position: relative;
-  overflow: hidden;
-  padding: 4.5rem 0 3rem;
 }
 
-#waves {
-  position: absolute;
-  inset: 0;
+#field {
+  display: block;
   width: 100%;
-  height: 100%;
-  /* Fade the waves out toward the bottom so they blend into the page */
-  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
-  mask-image: linear-gradient(to bottom, black 70%, transparent);
+  height: clamp(280px, 52vh, 480px);
+  cursor: crosshair;
+  /* Fade the plot into the page at the bottom */
+  -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent);
+  mask-image: linear-gradient(to bottom, black 75%, transparent);
 }
 
-.hero-content,
+.hero-text,
 main,
 footer {
-  position: relative;
-  max-width: 960px;
+  max-width: var(--page);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 1.25rem;
 }
 
-.prompt {
-  margin: 0 0 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.prompt-path {
-  color: var(--accent);
+.hero-text {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem 3rem;
+  align-items: start;
+  margin-top: -2.5rem; /* tuck the name up into the faded edge of the plot */
+  position: relative;
 }
 
 h1 {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: clamp(2.2rem, 7vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.name {
-  background: linear-gradient(
-    90deg,
-    #bbf7d0,
-    var(--accent) 55%,
-    var(--accent-2)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.cursor {
-  color: var(--accent);
-  animation: blink 1.1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+  font-size: var(--step-5);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 .tagline {
-  margin: 0.75rem 0 0;
-  font-size: 1.1rem;
+  margin: 0.5rem 0 0;
+  font-size: var(--step-1);
   color: var(--muted);
 }
 
-.equation {
-  display: inline-flex;
-  align-items: baseline;
-  flex-wrap: wrap;
+.controls {
+  display: grid;
   gap: 0.75rem;
-  margin: 1.75rem 0 0;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: rgba(2, 18, 11, 0.7);
+  justify-items: start;
 }
 
-.eq-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.formula {
+  margin: 0;
+  font-size: var(--step-1);
+}
+
+.formula-note {
+  display: block;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
-.eq-math {
+/* Step size: radio buttons drawn as a segmented control */
+.step-size {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.step-size legend {
+  float: left; /* lets the legend sit in the same row as the options */
+  margin-right: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.step-size input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.step-size label {
+  min-width: 2.75rem;
+  padding: 0.2rem 0.6rem;
   font-family: var(--font-math);
-  font-style: italic;
-  font-size: 1.15rem;
-  color: var(--text);
+  text-align: center;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.step-size label:hover {
+  border-color: var(--muted);
+}
+
+.step-size input:checked + label {
+  color: var(--ink);
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.step-size input:focus-visible + label,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+button {
+  padding: 0.35rem 0.85rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--paper);
+  background: var(--ink-raised);
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--muted);
+}
+
+#error-readout {
+  margin: 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.hint {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+main p {
+  max-width: var(--measure);
 }
 
 /* ---------- Sections ---------- */
 
+section {
+  margin-top: 4.5rem;
+}
+
 h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 2.5rem 0 1rem;
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
+  margin: 0 0 1.25rem;
+  font-size: var(--step-3);
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-h2::before {
-  content: "//";
-  color: var(--accent);
-}
-
-h2::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--border), transparent);
-}
-
-.panel {
-  padding: 1.25rem 1.5rem;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  backdrop-filter: blur(6px);
-}
-
-.panel p {
+#about p {
   margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.65;
 }
 
-/* ---------- Cards ---------- */
+/* ---------- Artifacts timeline ---------- */
 
-#card-grid {
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Three columns: the y-sub-n label, the rail with its dot, then the content */
+.step {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: 2rem 1.5rem 1fr;
+  column-gap: 0.75rem;
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.4rem;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  backdrop-filter: blur(6px);
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+.step-label {
+  padding-top: 0.05rem;
+  font-family: var(--font-math);
+  font-style: italic;
+  font-size: var(--step-2);
+  line-height: 1.2;
+  text-align: right;
+  color: var(--muted);
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(74, 222, 128, 0.6);
-  box-shadow: 0 12px 32px -12px rgba(74, 222, 128, 0.4);
+.step.done .step-label,
+.step.in-progress .step-label {
+  color: var(--amber);
 }
 
-.card.done {
-  border-color: rgba(74, 222, 128, 0.45);
+.rail {
+  position: relative;
 }
 
-.card.idea {
+/* The line down to the next step; amber once a step is done */
+.rail::after {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  bottom: 0.15rem;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--field);
+}
+
+.step.done .rail::after {
+  background: var(--amber);
+}
+
+.step:last-child .rail::after {
+  display: none;
+}
+
+.dot {
+  position: absolute;
+  top: 0.45rem;
+  left: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  transform: translateX(-50%);
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+}
+
+.step.done .dot {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+/* Half filled: partway there */
+.step.in-progress .dot {
+  background: linear-gradient(90deg, var(--amber) 50%, transparent 50%);
+  border-color: var(--amber);
+}
+
+.step.idea .dot {
   border-style: dashed;
 }
 
-.card.in-progress {
-  border-color: rgba(45, 212, 191, 0.45);
+.step-body {
+  padding-bottom: 3rem;
 }
 
-.card .badge {
-  align-self: flex-start;
+.step:last-child .step-body {
+  padding-bottom: 0;
+}
+
+.step h3 {
   margin: 0;
-  padding: 0.2rem 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
-
-.card.done .badge {
-  color: #022c1a;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.card.in-progress .badge {
-  color: var(--accent-2);
-  border-color: var(--accent-2);
-}
-
-.card h3 {
-  margin: 0.75rem 0 0.5rem;
-  font-size: 1.15rem;
+  font-size: var(--step-2);
+  font-weight: 600;
   line-height: 1.3;
 }
 
-.card p {
-  margin: 0 0 1.25rem;
+.step .status {
+  margin: 0.15rem 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
-/* margin-top: auto pushes the link to the bottom, so links line up across cards */
-.card a,
-.card .muted {
-  align-self: flex-start;
-  margin-top: auto;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+.step-body > p:not(.status) {
+  margin: 0 0 0.75rem;
 }
 
 .muted {
@@ -274,45 +336,39 @@ h2::after {
 }
 
 a {
-  color: var(--accent);
-  text-decoration: none;
+  color: var(--amber);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration: underline;
-}
-
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+  text-decoration-thickness: 2px;
 }
 
 /* ---------- Footer ---------- */
 
 footer {
-  padding-top: 3rem;
-  padding-bottom: 2rem;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  padding-top: 4.5rem;
+  padding-bottom: 2.5rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
 .qed {
-  color: var(--accent);
+  color: var(--amber);
 }
 
-/* Turn off motion for visitors who've asked their computer for less of it */
-@media (prefers-reduced-motion: reduce) {
-  .cursor {
-    animation: none;
+/* ---------- Small screens ---------- */
+
+@media (max-width: 720px) {
+  .hero-text {
+    grid-template-columns: 1fr;
+    margin-top: -1.5rem;
   }
 
-  .card {
-    transition: none;
-  }
-
-  .card:hover {
-    transform: none;
+  .step {
+    grid-template-columns: 1.5rem 1.25rem 1fr;
+    column-gap: 0.5rem;
   }
 }

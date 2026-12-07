@@ -8,66 +8,92 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=STIX+Two+Text:ital@0;1&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="hero">
-      <canvas id="waves" aria-hidden="true"></canvas>
-      <div class="hero-content">
-        <p class="prompt">
-          <span class="prompt-path">~/portfolio</span> $ whoami
-        </p>
-        <h1>
-          <span class="name">Collins Mbugua</span
-          ><span class="cursor" aria-hidden="true">_</span>
-        </h1>
-        <p class="tagline">Mathematics + Computer Science · UW Tacoma</p>
-        <p class="equation" aria-hidden="true">
-          <span class="eq-label">euler's method</span>
-          <span class="eq-math"
-            >y<sub>n+1</sub> = y<sub>n</sub> + h · f(t<sub>n</sub>,
-            y<sub>n</sub>)</span
-          >
-        </p>
+      <canvas
+        id="field"
+        role="img"
+        aria-label="Slope field for y prime equals sine t minus y over 2, with an Euler's method path stepping across it next to the exact solution"
+      ></canvas>
+
+      <div class="hero-text">
+        <div class="intro">
+          <h1>Collins Mbugua</h1>
+          <p class="tagline">Mathematics and Computer Science, UW Tacoma</p>
+        </div>
+
+        <div class="controls">
+          <p class="formula">
+            <span class="math"
+              >y<sub>n+1</sub> = y<sub>n</sub> + h f(t<sub>n</sub>,
+              y<sub>n</sub>)</span
+            >
+            <span class="formula-note"
+              >with f(t, y) = <span class="math">sin t − y/2</span></span
+            >
+          </p>
+
+          <fieldset class="step-size">
+            <legend>Step size <span class="math">h</span></legend>
+            <input type="radio" name="h" id="h1" value="1" />
+            <label for="h1">1</label>
+            <input type="radio" name="h" id="h05" value="0.5" checked />
+            <label for="h05">0.5</label>
+            <input type="radio" name="h" id="h025" value="0.25" />
+            <label for="h025">0.25</label>
+            <input type="radio" name="h" id="h01" value="0.1" />
+            <label for="h01">0.1</label>
+          </fieldset>
+
+          <div class="control-row">
+            <button type="button" id="restart">New starting point</button>
+            <p id="error-readout" aria-live="polite"></p>
+          </div>
+          <p class="hint">
+            Click the plot to start from any point. The grey curve is the exact
+            solution, so the gap between it and the amber steps is the method's
+            error.
+          </p>
+        </div>
       </div>
     </header>
 
     <main>
       <section id="about">
         <h2>About</h2>
-        <div class="panel">
-          <p>
-            I’m Collins, a senior double-majoring in Mathematics and Computer
-            Science at UW Tacoma, where I also work as a tutor and course
-            facilitator; this past summer I did research on numerical methods
-            for differential equations at SLMath in Berkeley. I want to get
-            better at building well-designed software, especially software
-            architecture and design, while sharpening my algorithmic thinking.
-            I’m currently working on an investment platform that I hope to grow
-            into a full website and mobile app. Outside of class, I play guitar
-            and love reading about world history, Christian theology, and Middle
-            East affairs.
-          </p>
-        </div>
+        <p>
+          I’m Collins, a senior double-majoring in Mathematics and Computer
+          Science at UW Tacoma, where I also work as a tutor and course
+          facilitator; this past summer I did research on numerical methods for
+          differential equations at SLMath in Berkeley. I want to get better at
+          building well-designed software, especially software architecture and
+          design, while sharpening my algorithmic thinking. I’m currently
+          working on an investment platform that I hope to grow into a full
+          website and mobile app. Outside of class, I play guitar and love
+          reading about world history, Christian theology, and Middle East
+          affairs.
+        </p>
       </section>
 
       <section id="artifacts">
         <h2>Artifacts</h2>
-        <div id="card-grid"></div>
+        <ol id="card-grid" class="timeline"></ol>
       </section>
     </main>
 
     <footer>
       <p>
-        Built for TCSS 490 · Autumn 2026
+        Built for TCSS 490, Autumn 2026
         <span class="qed" title="Q.E.D.">∎</span>
       </p>
     </footer>
 
     <script src="cards.js"></script>
     <script src="script.js"></script>
-    <script src="waves.js"></script>
+    <script src="euler.js"></script>
   </body>
 </html>
