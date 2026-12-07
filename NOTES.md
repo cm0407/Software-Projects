@@ -356,6 +356,22 @@ Live site: https://cm0407.github.io/Software-Projects/
 
 - Nothing this session.
 
+## Session 17: Dec 7
+
+**Asked Claude Code for:**
+
+- Moving the Artifact 5 (CareForAll) card to week 4 of 5 and adding this week's work: voice logging end to end, the updated footer and privacy page, and newer Firebase security rules
+
+**Decided:**
+
+- Set `week` to 4, so the card reads "In progress, week 4 of 5".
+- Added one sentence about week 4 after the week 3 sentences, using what I listed. Kept the last sentence about interviewing childcare operators, since that's still our next step.
+- Added about 70 words on what I learned this week: using Claude skills to optimize my project, and why the footer and privacy page matter for an app that stores information about children and patients. I gave Claude Code the ideas and asked it to fill them out in my voice, so I'll reread it and change anything that doesn't sound like me.
+
+**Abandoned:**
+
+- Nothing this session.
+
 ## Next steps
 
 - [x] Put an idea in the Artifact 5 card (it currently says "NO IDEA YET")
