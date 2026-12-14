@@ -372,6 +372,42 @@ Live site: https://cm0407.github.io/Software-Projects/
 
 - Nothing this session.
 
+## Session 18: Dec 13
+
+**Asked Claude Code for:**
+
+- Finding my AI journal and updating the last few weeks from my learning logs, in my voice and following my earlier entries
+
+**Decided:**
+
+- Week 8 was already in the journal, so Claude Code added Week 9 (Nov 30 – Dec 6) from my Dec 6 learning log and Sessions 14–17 of this log: the ASD-STE100 rule, the front-end design skill redesign, and my CareForAll work (voice logging, footer and privacy page, Firebase security rules, README).
+- Claude Code drafted it in my voice because I asked it to, using only facts from my learning log and this log. I'll reread it and change anything that doesn't sound like me.
+- For "got it wrong," used two close calls instead of making up a mistake: the missing `/front-end` command and the child profiles feature not being in `main` yet.
+
+**Abandoned:**
+
+- Week 10 (Dec 7 – Dec 13). My learning log for this week isn't written yet, so there's nothing to draw from.
+
+## Session 19: Dec 13–14
+
+**Asked Claude Code for:**
+
+1. This week's learning log (`Learning_Log_Reflection_Dec13.docx` and `.pdf` in my TCSS_490 folder), in the same format as earlier weeks, with three Fri/Sat/Sun entries of 60–120 minutes each
+2. Fixing my journal using the feedback on my draft: Weeks 3 and 4 said AI got nothing wrong, so look back for the closest call, like my journal rules say
+3. Week 10 in the journal, and the 900–1,200 word end-of-quarter write-up in my voice, also as a Word doc
+
+**Decided:**
+
+- Built the learning log from my Dec 6 log's layout. Activities came from my Black 2 meeting minutes (Dec 12). I gave the days, and the times are estimates in the 60–120 minute range I asked for. Saturday's time is after the 1:00 PM meeting.
+- Week 3's closest calls came from Sessions 5–6 of this log: keeping the Artifact 5 card in my own words, and moving the journal instead of copying it. Week 4 used the out-of-scope coding theory methods and knapsack DP table (from my Week 5 entry), plus Sessions 7–8: the 194-word reflection I had cut down, the leftover `[ ]` on the live site, and the restored NOTES.md sessions.
+- For Week 10's "got it wrong," used the docx skill's PDF converter failing (`No module named 'defusedxml'`) and switching to Word to export the PDF.
+- The write-up (1,075 words) follows my outline and adds Weeks 8–10. My outline stays in the journal inside a hidden comment. The Word doc is `AI_Journal_End_of_Quarter_Writeup.docx` in my TCSS_490 folder.
+- Claude Code drafted all of this in my voice because I asked it to, using only facts from my journal, this log, my learning logs and my meeting minutes. I'll reread it and change anything that doesn't sound like me.
+
+**Abandoned:**
+
+- The docx skill's own PDF converter, since it needs a Python package that isn't installed here.
+
 ## Next steps
 
 - [x] Put an idea in the Artifact 5 card (it currently says "NO IDEA YET")

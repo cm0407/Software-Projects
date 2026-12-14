@@ -92,7 +92,9 @@ This week I used AI to improve my facilitator assistant app, I also used AI to h
 
 ### Describe a time AI got it wrong or you had to correct it
 
-AI did not get anything obviously wrong this week, but I double checked the outputs that were provided and asked for deeper explanations where it did not make sense to me.
+AI did not get anything obviously wrong this week, but I double checked the outputs that were provided and asked for deeper explanations where it did not make sense to me. Looking back, the closest call was about my own writing. On Oct 25 I asked Claude Code to fill in the idea for my Artifact 5 card, a personal tutoring business covering middle school math through Real Analysis and Abstract Algebra, and my passion for helping people with math in my Kenyan community. The course grades that card on the ideas being mine, so it would have been easy to let AI polish my words into something that didn't sound like me. Instead it built the card from the wording in my request with only light cleanup, so the ideas stayed mine.
+
+There was a smaller one on Oct 23. I asked Claude Code whether my AI Journal was in a GitHub repo anywhere. It checked and told me it wasn't, it only lived in my TCSS_490 folder on OneDrive. If it had just copied the file into my portfolio repo, I would have had two journals and the GitHub one would have gone out of date. It moved the file instead, so there's only one copy to update every Sunday.
 
 ### How is your approach to using AI evolving?
 
@@ -110,7 +112,9 @@ This week I used AI to not only prep and study for my coding theory course midte
 
 ### Describe a time AI got it wrong or you had to correct it
 
-AI did not get anything wrong this week, for my coding theory class it gave me methods we hadn't studied in class which were outside of the class's scope.
+For my coding theory class it gave me methods we hadn't studied in class which were outside of the class's scope. They weren't wrong, but studying them right before my midterm would have wasted time on things the exam wasn't going to test, so now I tell it what we've actually covered before I ask. It also put wrong entries in a DP table when I asked it to work out the knapsack problem. I only caught it because I was following along step by step instead of copying the final answer.
+
+The closest call on the coding side was on Oct 26. I asked Claude Code to turn my weekly write-up into a 100–200 word reflection for my Artifact 3 card. Its first version was 194 words, technically inside the limit, but way longer than my Artifact 1 and 2 cards, so I asked it to make it "short and sweet" and it cut it to about 85 words. I also noticed `[ ]` brackets left over from the placeholder around my Artifact 2 reflection, and they were showing on my live site, so I had it remove them. Then on Nov 1, when I asked it to pull from GitHub, it noticed Sessions 5–7 were missing from my NOTES.md. I had saved an older copy that was still open in my editor and wiped them out. It restored them, and I learned to run `git diff` before committing so I catch that kind of thing myself.
 
 ### How is your approach to using AI evolving?
 
@@ -262,6 +266,60 @@ I'm also using AI for speed but keeping the judgment calls for myself. In Week 7
 
 Next up: reach out to childcare operators for interviews, which is still our next step, and get the child profiles feature merged into `main`.
 
+---
+
+## Week 9 (Nov 30 – Dec 6)
+
+### What AI tools did you use this week?
+
+This week I used Claude Code to finish my artifact work on CareForAll with Abdulrahman and to redesign my portfolio site. For the first time I also used a Claude skill, Anthropic's front-end design skill, which is a set of instructions Claude follows for one specific kind of task.
+
+### Describe a task where AI was helpful
+
+This week was less about what I asked AI and more about how I set it up. I watched a video about how Andrej Karpathy, a founding member of OpenAI, works with AI, and it made me realize I can shape how Claude answers me, not just what I ask it. Here's what I did with that:
+
+- **Making Claude's explanations clearer (Dec 6):** I added a rule to my portfolio's CLAUDE.md that Claude has to explain everything in ASD-STE100 (Simplified Technical English). STE was first made for aircraft maintenance manuals, where a misread instruction can be dangerous. It uses approved words that each have only one meaning, active voice, and sentence limits of 20 words for instructions and 25 for descriptions, with procedures written as numbered steps. Short answers stay in the terminal, and anything longer goes in its own interactive HTML page in an `explainers/` folder, with a diagram and buttons I can click through. That folder is in `.gitignore`, so those pages stay on my laptop and don't show up on my public site.
+- **Redesigning my portfolio (Dec 6):** I asked Claude Code to use a front-end design skill on my site. The skill called out my old design as generic: near-black with a neon-green accent, uppercase labels, and identical cards that lift when you hover over them. Claude gave me three directions, and I picked the one that connects to my numerical methods research. The header is now an interactive Euler's method demo. It shows a slope field for y′ = sin t − y/2, you click to start an Euler's method path, you can pick the step size h (1, 0.5, 0.25 or 0.1), and a grey exact solution curve and an error readout show how the error depends on h. The colors changed to slate with one amber accent, and my artifact cards became a timeline labeled y₁ to y₅, since the artifacts really are a sequence. The dot on each step is filled when it's done and half filled when it's in progress.
+- **Finishing my CareForAll work (Dec 3 and Dec 5):** I spent about five hours building out the childcare and senior care features. I worked on voice logging end to end, updated the footer and privacy page, added newer security rules in the Firebase console, and updated the README so it shows what works today and what isn't built yet.
+
+### Describe a time AI got it wrong or you had to correct it
+
+AI did not get anything obviously wrong this week, but there were two close calls. When I asked Claude Code to use a front-end design skill, there wasn't a `/front-end` command installed on my machine. Instead of pretending it had one, it told me and pulled Anthropic's `frontend-design` skill from their GitHub, then followed that. The other one was when I asked it to add last week's work to my Artifact 5 card. It checked the CareForAll repo first, and the child profiles feature wasn't merged into `main` yet when it pulled, even though I had built it. It told me instead of just writing what I said, which is the same habit I want it to have every time it writes about my work.
+
+### How is your approach to using AI evolving?
+
+The biggest change is that I'm setting Claude up before I ask it anything. In Week 2 I had to tell Claude Code to explain things "as if you are teaching me software development." Now that rule lives in my CLAUDE.md, so every session starts with it, and the STE rule makes it even more specific about how it explains things to me. Skills work the same way, since they give Claude instructions for a task instead of its generic defaults. What I learned is that getting good results from AI depends a lot on how you set it up. Clear rules and the right skills turned Claude from a generic assistant into one that matches how I learn.
+
+### Notes
+
+Next up: the week 5 update on my Artifact 5 card, interviewing the childcare operators we know, which is still our next step, and writing my end-of-quarter write-up.
+
+---
+
+## Week 10 (Dec 7 – Dec 13)
+
+### What AI tools did you use this week?
+
+This week I used Claude Code, mostly for my course paperwork: my learning log, this journal and my end-of-quarter write-up. On CareForAll, Abdulrahman and I kept working on check-in and registration, and I started on offline check-in, which saves check-ins on the device when there's no internet and syncs them to the database once it's back online.
+
+### Describe a task where AI was helpful
+
+On Dec 13 I asked Claude Code to make this week's learning log "just like the previous weeks" and turn it into a PDF. Instead of building a new document from scratch, it opened my Dec 6 log and reused the same layout: the same header, the same table columns (Date, Start, End, Mins, Pace, Location, Eng., Type, Activity) and the same reflection section. Then it filled in my three entries from the Fri, Sat and Sun sessions: the meeting with Abdulrahman, the check-in and registration work, and offline check-in. It also found the meeting minutes I took for my Black 2 group on Dec 12 and used them to keep the activity descriptions accurate. When it put in the times, it made sure my Saturday session didn't overlap with that 1:00 PM meeting.
+
+### Describe a time AI got it wrong or you had to correct it
+
+This week I learned that a skill can fail. Claude Code was using Anthropic's docx skill, which comes with its own script for converting Word files to PDF. When it ran the script, it crashed with `ModuleNotFoundError: No module named 'defusedxml'`, because a Python package the script needs isn't installed on my laptop. The tool it uses to preview a PDF as images, `pdftoppm`, wasn't installed either. It didn't pretend the PDF was made. It told me the converter was missing a package, used Microsoft Word on my laptop to export the PDF instead, and then opened the PDF to check that the table and reflection came out right.
+
+It was the same kind of problem as Week 1, when `python3` didn't work on Windows. A skill is just instructions plus scripts, and those scripts were written for a computer set up differently than mine. The skill sounded sure of itself, with step-by-step commands, but it never checked whether my machine had what it needed.
+
+### How is your approach to using AI evolving?
+
+In Week 9 I learned that skills and rules make Claude's answers better. This week I learned they don't make it fail-proof. Now when a skill or tool breaks, I don't stop there. I ask what exactly failed, whether there's another tool on my machine that does the same job, and how we can check the result. That's the same habit I've been building all quarter: don't trust that something worked until you've seen the result.
+
+### Notes
+
+Files: `Learning_Log_Reflection_Dec13.docx` and `.pdf` in my TCSS_490 folder. Next up: share a demo of CareForAll with potential clients and interview them about how to improve it.
+
 ## End-of-quarter write-up
 
 <!--
@@ -274,6 +332,43 @@ Answer all four:
 Tip: before writing, reread every "How is your approach evolving" answer in
 order. The pattern across them is your main point.
 -->
+
+### Introduction
+
+When this quarter started, I used AI the way most people do. I ran into a problem, asked about it, and pasted whatever it gave me. In Week 1 that meant asking Claude webchat how to test my portfolio and getting a `python3` command that doesn't even run Python on Windows. Ten weeks later, I've used Claude Code to build my portfolio, my Facilitator Assistant, SuperDriver with Abdulrahman, and CareForAll, our Moonshot project. Reading my journal entries in order, my main point is that AI made me a more efficient programmer, at getting tasks done, understanding code and learning how to use AI itself. But it wasn't because AI got better at answering. It was because I got better at setting it up, checking its work and deciding which parts of the job stay mine.
+
+### How my use changed
+
+In Weeks 1 and 2, I used AI to fix problems as they came up. The biggest change was switching from webchat to Claude Code, because it could see my laptop and my files. It figured out the `python3` problem right away and gave me `python -m http.server 8000`, which worked.
+
+In Weeks 3 and 4, I started using AI for more everyday things. I made projects in the Claude app with context files so it knew what I needed, and I used it for emails, LaTeX worksheets for my students, my Calculus homework and studying for my coding theory midterm.
+
+From Week 5 on, I started using AI before writing any code. On Nov 3, Abdulrahman and I planned all of SuperDriver with Claude Code first: the tech stack, the login system and a review step where every lesson gets checked against the WA Driver Guide. In Week 7 we went one step earlier and used it to decide what to build at all. Researching apps like Procare and Brightwheel showed us that 44% of programs without software still use paper, which gave CareForAll its target. By Week 9 I was shaping how Claude answers me with rules in my CLAUDE.md and skills.
+
+Comparing an early entry to a late one shows the change best. In Week 1 I wrote, "I need to be more specific about what I want." In Week 9 I wrote, "getting good results from AI depends a lot on how you set it up." It's the same lesson both times. In Week 1 it was a complaint after something went wrong. By Week 9 it was a system I had built on purpose.
+
+### What I learned to trust it for
+
+I learned to trust AI most when its work can be checked by something other than its own word. In Week 1, it fixed problems specific to my computer once it could see my files. In Week 2, it took screenshots of my site to check its own design, noticed the sine waves were running through my tagline, and figured out my browser was showing an old saved copy. In Week 6, Claude Code ran 9 agents in parallel to write 9 SuperDriver lessons, then a second agent fact-checked them and fixed 92 problems, and a script confirmed that all 782 quotes they cited were word for word in the guide. In Week 7, it was great at research and at spotting tradeoffs early, like the fact that most good speech-to-text runs in the cloud, which fights with our offline kiosk.
+
+### What I learned not to trust it for
+
+The mistakes followed a pattern too. In Week 1, it gave me Mac commands without asking what computer I use. In Week 2, its explanations were way too technical until I asked it to teach me. In Week 4, it gave me coding theory methods outside my class's scope and put wrong entries in a knapsack DP table. In Week 6, the first lesson drafts left out the steps for a tire blowout and a skid, and some answers marked "wrong" were actually right according to another part of the guide. In Week 7, Claude got a 200 response from what it thought was our live site, but the title said "Vite + React" and it was someone else's project. It also couldn't confirm whether Vercel's free plan allows business use. In Week 10, the docx skill's PDF converter crashed because my laptop was missing a Python package.
+
+What these have in common is that AI sounds just as sure when it's wrong as when it's right. Almost every mistake came from an assumption it didn't say out loud: what computer I have, what my class covers, that a page that loads is our page, or that a tool will work on my machine. Now when I check AI's work, I look for those hidden assumptions first.
+
+### How I started controlling it
+
+Once I saw that pattern, I started setting rules. In Week 2, I told Claude Code to teach me as we go instead of just doing things for me. In Week 6, I made it walk me through its plan and wait for my OK before changing anything, and I told it never to add itself as an author on my commits. In Week 7, it had to lay out options without picking one, and I typed some code myself so I would actually learn it. In Week 8, I let AI write code but kept the judgment calls, like what information we should collect about children. In Week 9, I put these rules in my CLAUDE.md so every session starts with them, including explaining things in Simplified Technical English. In Week 10, when a skill failed, I learned to ask what broke and what else could do the job instead of stopping.
+
+### Conclusion
+
+If I were giving advice to a student starting this course next quarter, I'd say four things. First, use a tool that can see your files, and tell it who you are, what computer you use and what your class has covered. Second, make it explain its plan and wait for your OK before it changes anything. Third, check its work with something other than AI, like a test, a real quote or the page title. Fourth, write your journal the same week, because the details are what make it useful later.
+
+Next, I want to take CareForAll from something we built to something people use. That means showing a demo to the childcare operators we know and interviewing them about what to improve. AI can help me prepare the questions and organize what they tell me, but listening to them and deciding what to build next is my job.
+
+<!--
+MY ORIGINAL OUTLINE (kept for reference)
 
 ### Outline
 
@@ -311,6 +406,7 @@ order. The pattern across them is your main point.
 
 - Advice for a student starting next quarter.
 - Where I want to take my AI use next.
+-->
 
 <!--
 ENTRY TEMPLATE: copy everything between the ===== lines and paste it at the end
