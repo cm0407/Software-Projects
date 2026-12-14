@@ -395,6 +395,7 @@ Live site: https://cm0407.github.io/Software-Projects/
 1. This week's learning log (`Learning_Log_Reflection_Dec13.docx` and `.pdf` in my TCSS_490 folder), in the same format as earlier weeks, with three Fri/Sat/Sun entries of 60–120 minutes each
 2. Fixing my journal using the feedback on my draft: Weeks 3 and 4 said AI got nothing wrong, so look back for the closest call, like my journal rules say
 3. Week 10 in the journal, and the 900–1,200 word end-of-quarter write-up in my voice, also as a Word doc
+4. Updating the Artifact 5 card with what I learned from my Dec 13 learning log reflection
 
 **Decided:**
 
@@ -403,6 +404,8 @@ Live site: https://cm0407.github.io/Software-Projects/
 - For Week 10's "got it wrong," used the docx skill's PDF converter failing (`No module named 'defusedxml'`) and switching to Word to export the PDF.
 - The write-up (1,075 words) follows my outline and adds Weeks 8–10. My outline stays in the journal inside a hidden comment. The Word doc is `AI_Journal_End_of_Quarter_Writeup.docx` in my TCSS_490 folder.
 - Claude Code drafted all of this in my voice because I asked it to, using only facts from my journal, this log, my learning logs and my meeting minutes. I'll reread it and change anything that doesn't sound like me.
+
+- Artifact 5 card moved to week 5 of 5. Added offline check-in and what I learned from it, and changed the last sentence from "interviewing them is still our next step" to sharing a demo and interviewing the operators. Kept the status `"in-progress"` until I decide the artifact is finished.
 
 **Abandoned:**
 
