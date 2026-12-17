@@ -438,6 +438,17 @@ Live site: https://cm0407.github.io/Software-Projects/
 - The assignment says the video must be made by a script in `demo/`. No script is in the repo yet.
 - The length shows as 2:00 in Windows, right at the 120-second limit. Captions still need a check.
 
+## Session 22: Dec 17
+
+**Asked Claude Code for:**
+
+1. Replacing the demo video with a new one, `careforall-demo.mp4`, and pushing it.
+
+**Decided:**
+
+- Moved the new video (5.2 MB, 1:57) from `care-for-all/frontend/src/` into `demo/`, where it was untracked. This fixes the length problem from Session 21.
+- Deleted the old `demo/careforall_class_demo.mp4` and pointed the card's `video` field at the new file.
+
 ## Next steps
 
 - [x] Put an idea in the Artifact 5 card (it currently says "NO IDEA YET")
