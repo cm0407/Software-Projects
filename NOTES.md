@@ -411,6 +411,17 @@ Live site: https://cm0407.github.io/Software-Projects/
 
 - The docx skill's own PDF converter, since it needs a Python package that isn't installed here.
 
+## Session 20: Dec 16
+
+**Asked Claude Code for:**
+
+1. A card for my Day Planner, an extra artifact (+0.3) I'm submitting to Extra Artifact 1 on Canvas. Its build log is in `day-planner/NOTES.md`.
+
+**Decided:**
+
+- Added an optional `extra: true` field to cards. `script.js` shows those cards as "Extra artifact N" with an x label instead of y, so they don't get mixed up with Artifacts 1–5.
+- The Day Planner card is `"in-progress"`, and its reflection says [YOUR TURN] until I write it.
+
 ## Next steps
 
 - [x] Put an idea in the Artifact 5 card (it currently says "NO IDEA YET")

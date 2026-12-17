@@ -26,7 +26,7 @@ Live: https://cm0407.github.io/Software-Projects/ · Repo: https://github.com/cm
 
 ## Card fields
 
-`number`, `status` (`"done"`, `"in-progress"`, or `"idea"`, which sets the timeline dot: filled, half-filled, or dashed), `week` (only for `"in-progress"`, shown as "week N of 5"; Artifact 5 needs an updated card each week of the five), `title`, `link` (empty string shows "Link coming soon"), `body` (reflection when done, ideas when not). Strings are double-quoted, so a stray `"` inside `body` breaks the whole page. The card text is inserted with `innerHTML`, which is fine because it's Collins's own data only.
+`number`, `extra` (optional; `true` for an extra artifact beyond the five, worth +0.3 each and submitted to Extra Artifact 1–3 on Canvas; shows "Extra artifact N" and an x label instead of y), `status` (`"done"`, `"in-progress"`, or `"idea"`, which sets the timeline dot: filled, half-filled, or dashed), `week` (only for `"in-progress"`, shown as "week N of 5"; Artifact 5 needs an updated card each week of the five), `title`, `link` (empty string shows "Link coming soon"), `body` (reflection when done, ideas when not). Strings are double-quoted, so a stray `"` inside `body` breaks the whole page. The card text is inserted with `innerHTML`, which is fine because it's Collins's own data only.
 
 ## Run and deploy
 
