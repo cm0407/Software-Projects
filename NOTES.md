@@ -422,6 +422,22 @@ Live site: https://cm0407.github.io/Software-Projects/
 - Added an optional `extra: true` field to cards. `script.js` shows those cards as "Extra artifact N" with an x label instead of y, so they don't get mixed up with Artifacts 1–5.
 - The Day Planner card is `"in-progress"`, and its reflection says [YOUR TURN] until I write it.
 
+## Session 21: Dec 16
+
+**Asked Claude Code for:**
+
+1. Adding the CareForAll demo video (already made) to the repo and linking it from the Artifact 5 card, for the Canvas demo video assignment.
+
+**Decided:**
+
+- Moved `careforall_class_demo.mp4` (6 MB, about 2:00) into a new `demo/` folder, well under GitHub's 100 MB file limit.
+- Added an optional `video` field to cards. `script.js` shows it as a "Watch demo video" link next to "View artifact." The path is relative, so it works locally and on GitHub Pages.
+
+**Still open:**
+
+- The assignment says the video must be made by a script in `demo/`. No script is in the repo yet.
+- The length shows as 2:00 in Windows, right at the 120-second limit. Captions still need a check.
+
 ## Next steps
 
 - [x] Put an idea in the Artifact 5 card (it currently says "NO IDEA YET")
